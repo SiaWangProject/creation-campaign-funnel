@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12-day creation campaign: funnel and daily results · Sia Wang</title>
+<style>
+:root{color-scheme:light;--bg:#f7f7f5;--surface-1:#ffffff;--border:#e3e3e0;--grid:#ececea;--text-primary:#191919;--text-secondary:#666666;--accent:#257de0;
+--series-1:#257de0;--series-2:#f47230;--series-3:#00b894;--series-4:#f2a600;
+--good:#008a17;--warn:#b26b00;--bad:#d03a3b;--good-bg:#e6f4e8;--warn-bg:#fdf1dc;--bad-bg:#fbe6e6;--code-bg:#f2f2ef;
+--font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111111;--surface-1:#191919;--border:#2e2e2e;--grid:#262626;--text-primary:#efefef;--text-secondary:#9c9c9c;--accent:#338ced;
+--series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--series-4:#d28e05;
+--good:#0aac23;--warn:#e0a030;--bad:#eb6263;--good-bg:#132a17;--warn-bg:#2d2412;--bad-bg:#2e1616;--code-bg:#222222}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text-primary);font:15px/1.55 var(--font)}
+.disclaimer{background:var(--warn-bg);color:var(--text-primary);border-bottom:1px solid var(--border);padding:8px 20px;font-size:13px;text-align:center}
+.disclaimer b{font-weight:600}
+header.page{max-width:1080px;margin:0 auto;padding:28px 20px 8px}
+header.page .eyebrow{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-secondary)}
+header.page h1{margin:4px 0 6px;font-size:26px;line-height:1.25}
+header.page p{margin:0;color:var(--text-secondary);max-width:760px}
+main{max-width:1080px;margin:0 auto;padding:12px 20px 48px}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:10px;padding:18px;margin:14px 0}
+.card h2{font-size:17px;margin:0 0 4px}
+.card h3{font-size:15px;margin:14px 0 6px}
+.card .sub{color:var(--text-secondary);font-size:13px;margin:0 0 12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid2>*,.grid3>*,.grid4>*{min-width:0}
+.grid-game{display:grid;grid-template-columns:1fr 372px;gap:18px}.grid-game>*{min-width:0}
+@media (max-width:860px){.grid-game{grid-template-columns:1fr}}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media (max-width:760px){.grid2,.grid3,.grid4{grid-template-columns:1fr}}
+.stat{background:var(--surface-1);border:1px solid var(--border);border-radius:10px;padding:14px}
+.stat .label{font-size:12px;color:var(--text-secondary)}
+.stat .value{font-size:26px;font-weight:600;font-variant-numeric:tabular-nums;margin-top:2px}
+.stat .note{font-size:12px;color:var(--text-secondary)}
+button,.btn{font:inherit;font-size:14px;background:var(--accent);color:#fff;border:0;border-radius:7px;padding:8px 14px;cursor:pointer}
+button.secondary{background:transparent;color:var(--text-primary);border:1px solid var(--border)}
+button:disabled{opacity:.5;cursor:default}
+input,select,textarea{font:inherit;font-size:14px;background:var(--surface-1);color:var(--text-primary);border:1px solid var(--border);border-radius:7px;padding:8px 10px}
+textarea{width:100%;resize:vertical}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin-bottom:12px;flex-wrap:wrap}
+.tabs button{background:transparent;color:var(--text-secondary);border-radius:0;border-bottom:2px solid transparent;padding:8px 12px}
+.tabs button.on{color:var(--text-primary);border-bottom-color:var(--accent)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--grid);vertical-align:top}
+th{color:var(--text-secondary);font-weight:500;font-size:12.5px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+pre,code{font-family:var(--mono);font-size:12.5px}
+pre{background:var(--code-bg);border-radius:8px;padding:12px;overflow:auto;margin:8px 0;white-space:pre-wrap}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--border);white-space:nowrap}
+.pill.good{background:var(--good-bg);color:var(--good);border-color:transparent}
+.pill.warn{background:var(--warn-bg);color:var(--warn);border-color:transparent}
+.pill.bad{background:var(--bad-bg);color:var(--bad);border-color:transparent}
+.muted{color:var(--text-secondary)}
+.small{font-size:13px}
+.chart{width:100%;position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{fill:var(--text-secondary);font-size:11px;font-family:var(--font)}
+.chart .gridline{stroke:var(--grid);stroke-width:1}
+.chart .axis{stroke:var(--border)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--text-secondary);margin:4px 0 6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.tip{position:fixed;pointer-events:none;background:var(--surface-1);color:var(--text-primary);border:1px solid var(--border);border-radius:7px;padding:6px 9px;font-size:12.5px;box-shadow:0 4px 14px rgba(0,0,0,.12);z-index:20;display:none;max-width:260px}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.step{flex:1;min-width:130px;border:1px solid var(--border);border-radius:8px;padding:10px;font-size:13px;background:var(--surface-1)}
+.step .n{font-size:11px;color:var(--text-secondary)}
+.step.run{border-color:var(--accent)}
+.step.ok{border-color:var(--good)}
+.step.fail{border-color:var(--bad)}
+.log{overflow-wrap:anywhere;font-family:var(--mono);font-size:12px;background:var(--code-bg);border-radius:8px;padding:10px;max-height:260px;overflow:auto;white-space:pre-wrap}
+footer.page{max-width:1080px;margin:0 auto;padding:0 20px 40px;color:var(--text-secondary);font-size:12.5px}
+a{color:var(--accent)}
+
+</style>
+</head>
+<body>
+<div class="disclaimer"><b>Illustrative rebuild with synthetic data.</b> This is not Sekai code or data. It shows how the system I built works. Headline totals may match my resume; everything behind them is made up.</div>
+<header class="page">
+<div class="eyebrow">Demo 5 of 9 · Sekai.ai · Growth campaign</div>
+<h1>12-day creation campaign: funnel and daily results</h1>
+<p>A creation campaign run with the growth team. Success was counted in playable games and real creators, not in sign-ups. The totals match the resume; the daily and per-platform split is synthetic.</p>
+</header>
+<main>
+<div class="card">
+  <div class="row" style="justify-content:space-between">
+    <h2 style="margin:0">Campaign results</h2>
+    <div class="row small" id="plat"><span class="muted">Platform</span><button data-p="all">All</button><button class="secondary" data-p="ios">iOS</button><button class="secondary" data-p="android">Android</button></div>
+  </div>
+  <div class="grid4" style="margin-top:12px" id="tiles"></div>
+</div>
+
+<div class="card">
+  <h2>Funnel: from devices reached to playable games</h2>
+  <p class="sub">Hover a stage for its conversion. "Playable" means the game passed the automated playtest (see demo 2).</p>
+  <div id="funnel"></div>
+</div>
+
+<div class="grid2">
+  <div class="card"><h2>Opt-ins per day</h2><p class="sub">Spikes on day 1 (launch push) and day 7 (mid-campaign prompt).</p><div id="optins"></div></div>
+  <div class="card"><h2>Playable games per day</h2><p class="sub">Lags opt-ins by about a day: people opt in, then build.</p><div id="games"></div></div>
+</div>
+
+<div class="card">
+  <h2>What changed because of the data</h2>
+  <table>
+    <tr><th>Observation</th><th>Decision</th></tr>
+    <tr><td>Most opt-ins who never built dropped off at the blank prompt box.</td><td>Added 6 starter prompts on day 4; build starts per opt-in rose afterwards.</td></tr>
+    <tr><td>About 1 in 4 first builds failed the playtest.</td><td>Turned on AI self-test (demo 2) for campaign games, so creators got a fixed build instead of an error.</td></tr>
+    <tr><td>A small group of creators made many games.</td><td>Capped prize entries per creator so the leaderboard rewarded quality, not volume.</td></tr>
+  </table>
+</div>
+</main>
+<footer class="page">Sia Wang · <a href="mailto:siawang333@gmail.com">siawang333@gmail.com</a> · Source and write-up in this repo's README.</footer>
+<script>
+/* Tiny SVG chart helpers: bars, horizontal bars, lines. Hover tooltips on every mark. */
+const V=(()=>{
+const NS='http://www.w3.org/2000/svg';
+const tip=document.createElement('div');tip.className='tip';document.addEventListener('DOMContentLoaded',()=>document.body.appendChild(tip));
+function showTip(e,html){tip.innerHTML=html;tip.style.display='block';const x=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8);tip.style.left=x+'px';tip.style.top=(e.clientY+14)+'px'}
+function hideTip(){tip.style.display='none'}
+function el(tag,attrs,parent){const n=document.createElementNS(NS,tag);for(const k in attrs)n.setAttribute(k,attrs[k]);if(parent)parent.appendChild(n);return n}
+function W(target){const t=typeof target==='string'?document.querySelector(target):target;return Math.max(280,t.clientWidth||640)}
+function nice(max){if(max<=0)return 1;const p=Math.pow(10,Math.floor(Math.log10(max)));const m=max/p;return ([1,1.2,1.5,2,2.5,3,4,5,6,8,10].find(s=>m<=s))*p}
+const fmt=n=>Math.abs(n)>=1e6?(n/1e6).toFixed(1)+'M':Math.abs(n)>=1e4?(n/1e3).toFixed(0)+'K':n.toLocaleString();
+function root(target,w,h){const t=typeof target==='string'?document.querySelector(target):target;t.innerHTML='';t.classList.add('chart');const s=el('svg',{viewBox:`0 0 ${w} ${h}`,role:'img'},t);return s}
+function yAxis(s,{w,h,pad,max,f}){const ticks=4;for(let i=0;i<=ticks;i++){const v=max*i/ticks;const y=h-pad.b-(h-pad.t-pad.b)*i/ticks;el('line',{x1:pad.l,x2:w-pad.r,y1:y,y2:y,class:i?'gridline':'axis'},s);const t=el('text',{x:pad.l-6,y:y+4,'text-anchor':'end'},s);t.textContent=f(v)}}
+/* vertical bars: {labels, values, color?, colors?, f?, height?, target?(line value), tipf?} */
+function bars(target,o){const w=W(target),h=o.height||240,pad={t:12,r:10,b:28,l:46};const s=root(target,w,h);const f=o.f||fmt;
+ const max=nice(Math.max(...o.values,o.target||0)*1.08);yAxis(s,{w,h,pad,max,f});const n=o.values.length;const bw=(w-pad.l-pad.r)/n;const gap=Math.max(2,bw*0.28);
+ o.values.forEach((v,i)=>{const bh=(h-pad.t-pad.b)*v/max;const x=pad.l+i*bw+gap/2,y=h-pad.b-bh,ww=bw-gap;const r=Math.min(4,ww/2,bh);
+  const d=`M${x},${h-pad.b}V${y+r}Q${x},${y} ${x+r},${y}H${x+ww-r}Q${x+ww},${y} ${x+ww},${y+r}V${h-pad.b}Z`;
+  const p=el('path',{d,fill:(o.colors&&o.colors[i])||o.color||'var(--series-1)'},s);
+  const hit=el('rect',{x:pad.l+i*bw,y:pad.t,width:bw,height:h-pad.t-pad.b,fill:'transparent'},s);
+  hit.addEventListener('mousemove',e=>{p.style.opacity=.8;showTip(e,o.tipf?o.tipf(i):`<b>${o.labels[i]}</b><br>${f(v)}`)});hit.addEventListener('mouseleave',()=>{p.style.opacity=1;hideTip()});
+  if(n<=16||i%Math.ceil(n/12)===0){const t=el('text',{x:pad.l+i*bw+bw/2,y:h-pad.b+16,'text-anchor':'middle'},s);t.textContent=o.labels[i]}});
+ if(o.target!=null){const y=h-pad.b-(h-pad.t-pad.b)*o.target/max;el('line',{x1:pad.l,x2:w-pad.r,y1:y,y2:y,stroke:'var(--text-secondary)','stroke-dasharray':'4 4','stroke-width':1.5},s);const t=el('text',{x:w-pad.r,y:y-5,'text-anchor':'end'},s);t.textContent=o.targetLabel||('target '+f(o.target))}}
+/* horizontal bars: {labels, values, f?, color?, colors?, sub?(i)->string} */
+function hbars(target,o){const rowH=34,pad={t:4,r:70,b:4,l:o.labelW||170};const w=W(target),h=pad.t+pad.b+rowH*o.values.length;const s=root(target,w,h);const f=o.f||fmt;const max=o.max||Math.max(...o.values);
+ o.values.forEach((v,i)=>{const y=pad.t+i*rowH+6,bh=rowH-14;const bw=Math.max(2,(w-pad.l-pad.r)*v/max);const r=Math.min(4,bw/2);
+  const d=`M${pad.l},${y}H${pad.l+bw-r}Q${pad.l+bw},${y} ${pad.l+bw},${y+r}V${y+bh-r}Q${pad.l+bw},${y+bh} ${pad.l+bw-r},${y+bh}H${pad.l}Z`;
+  const p=el('path',{d,fill:(o.colors&&o.colors[i])||o.color||'var(--series-1)'},s);
+  const lt=el('text',{x:pad.l-8,y:y+bh/2+4,'text-anchor':'end',style:'fill:var(--text-primary);font-size:12px'},s);lt.textContent=o.labels[i];
+  const vt=el('text',{x:pad.l+bw+6,y:y+bh/2+4,style:'fill:var(--text-primary);font-size:12px'},s);vt.textContent=f(v);
+  const hit=el('rect',{x:0,y:pad.t+i*rowH,width:w,height:rowH,fill:'transparent'},s);
+  hit.addEventListener('mousemove',e=>{p.style.opacity=.8;showTip(e,`<b>${o.labels[i]}</b><br>${f(v)}${o.sub?'<br>'+o.sub(i):''}`)});hit.addEventListener('mouseleave',()=>{p.style.opacity=1;hideTip()})})}
+/* lines: {x:[labels], series:[{name,values,color}], f?, height?, yMax?} */
+function lines(target,o){const w=W(target),h=o.height||240,pad={t:12,r:12,b:28,l:46};const s=root(target,w,h);const f=o.f||fmt;
+ const all=o.series.flatMap(d=>d.values);const max=o.yMax||nice(Math.max(...all)*1.08);yAxis(s,{w,h,pad,max,f});const n=o.x.length;
+ const X=i=>pad.l+(w-pad.l-pad.r)*(n===1?0.5:i/(n-1)),Y=v=>h-pad.b-(h-pad.t-pad.b)*v/max;
+ o.x.forEach((lab,i)=>{if(n<=14||i%Math.ceil(n/10)===0){const t=el('text',{x:X(i),y:h-pad.b+16,'text-anchor':'middle'},s);t.textContent=lab}});
+ o.series.forEach((d,k)=>{el('path',{d:d.values.map((v,i)=>(i?'L':'M')+X(i)+','+Y(v)).join(''),fill:'none',stroke:d.color||`var(--series-${k+1})`,'stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'},s)});
+ const cross=el('line',{y1:pad.t,y2:h-pad.b,stroke:'var(--text-secondary)','stroke-width':1,opacity:0},s);
+ const dots=o.series.map((d,k)=>el('circle',{r:4,fill:d.color||`var(--series-${k+1})`,stroke:'var(--surface-1)','stroke-width':2,opacity:0},s));
+ const hit=el('rect',{x:pad.l,y:pad.t,width:w-pad.l-pad.r,height:h-pad.t-pad.b,fill:'transparent'},s);
+ hit.addEventListener('mousemove',e=>{const r=s.getBoundingClientRect();const px=(e.clientX-r.left)*w/r.width;const i=Math.max(0,Math.min(n-1,Math.round((px-pad.l)/(w-pad.l-pad.r)*(n-1))));
+  cross.setAttribute('x1',X(i));cross.setAttribute('x2',X(i));cross.setAttribute('opacity',.5);
+  dots.forEach((c,k)=>{c.setAttribute('cx',X(i));c.setAttribute('cy',Y(o.series[k].values[i]));c.setAttribute('opacity',1)});
+  showTip(e,`<b>${o.x[i]}</b>`+o.series.map((d,k)=>`<br><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${d.color||`var(--series-${k+1})`}"></i> ${d.name}: ${f(d.values[i])}`).join(''))});
+ hit.addEventListener('mouseleave',()=>{cross.setAttribute('opacity',0);dots.forEach(c=>c.setAttribute('opacity',0));hideTip()});
+ if(o.series.length>1&&o.legend!==false){const lg=document.createElement('div');lg.className='legend';lg.innerHTML=o.series.map((d,k)=>`<span><i style="background:${d.color||`var(--series-${k+1})`}"></i>${d.name}</span>`).join('');s.parentNode.insertBefore(lg,s)}}
+/* seeded RNG so synthetic data is the same on every load */
+function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function tabs(container){const c=document.querySelector(container);const btns=c.querySelectorAll('.tabs button');btns.forEach(b=>b.addEventListener('click',()=>{btns.forEach(x=>x.classList.toggle('on',x===b));c.querySelectorAll('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==b.dataset.tab);if(b.onshow)b.onshow()}));}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+return{bars,hbars,lines,fmt,rng,tabs,esc,sleep,showTip,hideTip}})();
+
+</script>
+<script>
+const TOT={devices:32707,optins:5461,starters:2140,creators:789,games:1091};
+const SPLIT={ios:.58,android:.42};
+const wOpt=[.19,.11,.08,.07,.06,.05,.12,.08,.07,.06,.06,.05];
+const wGame=[.04,.09,.08,.09,.1,.09,.07,.1,.09,.08,.08,.09];
+const days=wOpt.map((_,i)=>'Day '+(i+1));
+function alloc(total,w){const raw=w.map(x=>x*total/w.reduce((a,b)=>a+b,0));const out=raw.map(Math.floor);let r=total-out.reduce((a,b)=>a+b,0);raw.map((x,i)=>[x-Math.floor(x),i]).sort((a,b)=>b[0]-a[0]).slice(0,r).forEach(([,i])=>out[i]++);return out}
+function draw(p){document.querySelectorAll('#plat button').forEach(b=>b.className=b.dataset.p===p?'':'secondary');
+ const k=p==='all'?1:SPLIT[p];const t=Object.fromEntries(Object.entries(TOT).map(([a,v])=>[a,Math.round(v*k)]));
+ if(p==='ios'){t.creators=Math.round(TOT.creators*.61);t.games=Math.round(TOT.games*.63)}if(p==='android'){t.creators=TOT.creators-Math.round(TOT.creators*.61);t.games=TOT.games-Math.round(TOT.games*.63)}
+ document.getElementById('tiles').innerHTML=[['Devices reached',t.devices,''],['Opt-ins',t.optins,(t.optins/t.devices*100).toFixed(1)+'% of devices'],['Creators with a playable game',t.creators,(t.creators/t.optins*100).toFixed(1)+'% of opt-ins'],['Playable games',t.games,(t.games/t.creators).toFixed(2)+' per creator']].map(s=>`<div class="stat"><div class="label">${s[0]}</div><div class="value">${s[1].toLocaleString()}</div><div class="note">${s[2]||'12 days'}</div></div>`).join('');
+ const F=[['Devices reached',t.devices],['Opted in',t.optins],['Started a build',t.starters],['Has a playable game',t.creators]];
+ V.hbars('#funnel',{labels:F.map(f=>f[0]),values:F.map(f=>f[1]),labelW:190,sub:i=>i?`${(F[i][1]/F[i-1][1]*100).toFixed(1)}% of previous stage`:'campaign audience'});
+ const o=alloc(t.optins,wOpt),g=alloc(t.games,wGame);
+ V.bars('#optins',{labels:days.map((d,i)=>'D'+(i+1)),values:o,height:200,tipf:i=>`<b>${days[i]}</b><br>${o[i].toLocaleString()} opt-ins`});
+ V.bars('#games',{labels:days.map((d,i)=>'D'+(i+1)),values:g,height:200,tipf:i=>`<b>${days[i]}</b><br>${g[i].toLocaleString()} playable games`})}
+document.querySelectorAll('#plat button').forEach(b=>b.onclick=()=>draw(b.dataset.p));draw('all');
+</script>
+</body>
+</html>

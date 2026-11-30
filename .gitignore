@@ -1,0 +1,4 @@
+__pycache__/
+lake/
+spark-warehouse/
+.DS_Store
