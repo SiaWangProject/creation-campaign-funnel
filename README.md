@@ -24,16 +24,18 @@ Ran a creation campaign with the growth team: 32,707 devices, 5,461 opt-ins, 1,0
 ## Run it locally
 Open `index.html` in a browser. Nothing to install.
 
-## All 9 demos
+## All 11 demos
 1. [AI game generation: idea to playable game](https://siawangproject.github.io/ai-game-generation-demo/)
 2. [Game-quality eval loop](https://siawangproject.github.io/game-quality-eval-loop/)
 3. [Decision stack: metric contract, log reconciliation, cost-gated data agent](https://siawangproject.github.io/decision-stack-metrics/)
 4. [Public MCP: build in your coding agent, publish to the platform](https://siawangproject.github.io/mcp-publish-demo/)
 5. [12-day creation campaign](https://siawangproject.github.io/creation-campaign-funnel/) ← this one
 6. [Policy assistant with citations, gated on an eval](https://siawangproject.github.io/policy-rag-assistant/)
-7. [Governed semantic layer](https://siawangproject.github.io/semantic-layer-dashboard/)
-8. [LLM-assisted variance analysis](https://siawangproject.github.io/variance-analysis-workflow/)
-9. [PySpark ELT with anomaly checks](https://siawangproject.github.io/pyspark-elt-anomaly-checks/)
+7. [Loan file summaries with citations and officer sign-off](https://siawangproject.github.io/loan-file-summarization/)
+8. [Applied AI roadmap, build-vs-buy and adoption](https://siawangproject.github.io/ai-adoption-program/)
+9. [Governed semantic layer](https://siawangproject.github.io/semantic-layer-dashboard/)
+10. [LLM-assisted variance analysis](https://siawangproject.github.io/variance-analysis-workflow/)
+11. [PySpark ELT with anomaly checks](https://siawangproject.github.io/pyspark-elt-anomaly-checks/)
 
 ---
 Sia Wang · siawang333@gmail.com
